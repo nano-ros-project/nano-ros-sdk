@@ -3,7 +3,7 @@
 Prebuilt **host** toolchains/tools for nano-ros, hosted on this repo's GitHub
 Releases. Phase 187.5.
 
-This directory is the **drop-in skeleton** for the `NEWSLabNTU/nano-ros-sdk`
+This directory is the **drop-in skeleton** for the `nano-ros-project/nano-ros-sdk`
 repo. The maintainer creates that repo and copies these files in; they are kept
 here in the nano-ros tree only so they are reviewed alongside the index +
 gate. Once the repo exists, this `ci/nano-ros-sdk/` copy can be deleted.
@@ -15,13 +15,13 @@ Only **target-agnostic host tools** — the binary distribution matrix is just
 
 | tool | source build / repackage | license |
 |---|---|---|
-| `qemu` | build from NEWSLabNTU/qemu fork (patched) | GPL ✓ |
+| `qemu` | build from nano-ros-project/qemu fork (patched) | GPL ✓ |
 | `arm-none-eabi-gcc` | repackage ARM upstream | GPL ✓ |
 | `riscv-none-elf-gcc` | repackage upstream | GPL ✓ |
 | `zenohd` | `cargo install` from zenoh 1.7.2 | Apache/EPL ✓ |
 | `openocd` | build from upstream | GPL ✓ |
 | `xrce-agent` | build Micro-XRCE-DDS-Agent (eProsima, superbuild) — the rmw-xrce daemon | Apache ✓ |
-| `cyclonedds` | build `idlc` + `libddsc` from the NEWSLabNTU fork — the rmw-cyclonedds host tools | EPL/EDL ✓ |
+| `cyclonedds` | build `idlc` + `libddsc` from the nano-ros-project fork — the rmw-cyclonedds host tools | EPL/EDL ✓ |
 
 Libraries + apps (FreeRTOS, lwIP, ThreadX, zenoh-pico, the user's nodes) are
 **not** hosted — they build with the app for the user's chosen target. Vendor
