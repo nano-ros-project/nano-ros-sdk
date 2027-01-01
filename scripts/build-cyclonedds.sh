@@ -5,7 +5,7 @@
 #
 #   build-cyclonedds.sh <version> <host-key> <upstream>  ->  dist/cyclonedds-<host>.tar.zst
 #
-# `upstream` is a sha/ref on the NEWSLabNTU/cyclonedds fork (= the index
+# `upstream` is a sha/ref on the nano-ros-project/cyclonedds fork (= the index
 # [tool.cyclonedds].upstream, the submodule pointer).
 set -euo pipefail
 
@@ -21,7 +21,7 @@ rm -rf "$src" "$prefix"
 mkdir -p "$prefix" "$root/dist"
 
 # Full clone + checkout: `upstream` is a sha, not a branch/tag.
-git clone https://github.com/NEWSLabNTU/cyclonedds "$src"
+git clone https://github.com/nano-ros-project/cyclonedds "$src"
 git -C "$src" checkout --detach "$upstream"
 
 cmake -S "$src" -B "$build" \

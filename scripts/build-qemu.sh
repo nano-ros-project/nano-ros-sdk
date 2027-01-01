@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the patched QEMU (NEWSLabNTU/qemu fork) and package it for one host.
+# Build the patched QEMU (nano-ros-project/qemu fork) and package it for one host.
 # Mirrors [tool.qemu.source] in nano-ros's nros-sdk-index.toml so the prebuilt
 # and source-built layouts are identical. Phase 187.5.
 #
@@ -29,7 +29,7 @@ else
 fi
 
 git clone --depth 1 --branch "$upstream" \
-    https://github.com/NEWSLabNTU/qemu qemu-src
+    https://github.com/nano-ros-project/qemu qemu-src
 cd qemu-src
 
 # The configure flags have ONE home: `[tool.qemu.source].configure` in
@@ -37,7 +37,7 @@ cd qemu-src
 # when it builds from source. They used to be duplicated here, with a gate in
 # nano-ros diffing this script against a VENDORED COPY of itself — and the copy
 # drifted in five of nine files while the gate watched one line. Read the SSOT.
-index_url="https://raw.githubusercontent.com/NEWSLabNTU/nano-ros/main/nros-sdk-index.toml"
+index_url="https://raw.githubusercontent.com/nano-ros-project/nano-ros/main/nros-sdk-index.toml"
 configure_line="$(curl -fsSL "$index_url" |
     sed -n '/^\[tool\.qemu\.source\]/,/^\[/p' |
     sed -n 's/^configure *= *"\(.*\)"$/\1/p' | head -1)"

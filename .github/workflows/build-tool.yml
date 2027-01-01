@@ -1,7 +1,7 @@
 name: build-tool
 
 # Phase 187.5 — build/repackage one host tool across the host matrix and publish
-# it to a Release. Drop-in for NEWSLabNTU/nano-ros-sdk.
+# it to a Release. Drop-in for nano-ros-project/nano-ros-sdk.
 #
 #   gh workflow run build-tool.yml -f tool=qemu -f version=11.0.0-nros2 \
 #       -f upstream=nano-ros-v11.0.0-patches
@@ -79,7 +79,7 @@ jobs:
           # The floor is the index's `[tool.<tool>].dist.<host>.floor.macos`
           # on nano-ros main: one home for it, as for the configure flags.
           # 14.0 (the deployment target) when the row states none.
-          index_url="https://raw.githubusercontent.com/NEWSLabNTU/nano-ros/main/nros-sdk-index.toml"
+          index_url="https://raw.githubusercontent.com/nano-ros-project/nano-ros/main/nros-sdk-index.toml"
           # A line scan, not tomllib: the runner's python3 may predate 3.11.
           # The index writes each dist row as one `dist.<host> = { .. }` line.
           floor="$(curl -fsSL "$index_url" | python3 -c '

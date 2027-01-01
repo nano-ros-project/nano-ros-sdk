@@ -13,13 +13,13 @@ version="${1:?usage: build-xrce-agent.sh <version> <host-key> <upstream>}"
 host="${2:?usage: build-xrce-agent.sh <version> <host-key> <upstream>}"
 # SSOT is the index [tool.*].upstream, passed by build-tool.yml. Either:
 #   * an eProsima release TAG (e.g. v2.4.3) -> cloned from eProsima, as before;
-#   * a full 40-hex COMMIT on our fork NEWSLabNTU/Micro-XRCE-DDS-Agent (the
+#   * a full 40-hex COMMIT on our fork nano-ros-project/Micro-XRCE-DDS-Agent (the
 #     `nano-ros-<ver>` patch branches, nano-ros's third-party/xrce/agent
 #     submodule) -> fetched by sha, so the build is exactly that commit.
 #     2.4.3-nros2 is the first (d8b4eee: an oversized relayed DATA submessage is
 #     dropped instead of wedging the Agent).
 upstream="${3:?usage: build-xrce-agent.sh <version> <host-key> <upstream>}"
-FORK=https://github.com/NEWSLabNTU/Micro-XRCE-DDS-Agent
+FORK=https://github.com/nano-ros-project/Micro-XRCE-DDS-Agent
 UPSTREAM_REPO=https://github.com/eProsima/Micro-XRCE-DDS-Agent
 
 root="$(pwd)"
